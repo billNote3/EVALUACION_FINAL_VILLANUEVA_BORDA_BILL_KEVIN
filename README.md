@@ -19,5 +19,5 @@ Plataforma web desarrollada con **Laravel 12** bajo arquitectura **MVC** para co
 ```powershell
 .\setup.ps1
 
-## Nota:
+Nota:
 Este proyecto corresponde a un prototipo funcional con datos de demostración; no procesa pagos en línea y requiere ajustes adicionales (como HTTPS, aviso de privacidad y credenciales reales) antes de un despliegue productivo.
