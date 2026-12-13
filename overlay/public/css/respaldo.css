@@ -1,0 +1,59 @@
+/* ============================================================
+   PERSONALIZACIÓN DE COLORES - Respaldo Sur
+   Cambia solo los valores de este bloque y recarga (Ctrl + F5).
+   ============================================================ */
+:root {
+  --color-fondo: #f6f8f7;
+  --color-navbar: #1f6f54;
+  --color-navbar-texto: #ffffff;
+  --color-primario: #1f6f54;
+  --color-primario-oscuro: #17543f;
+  --color-acento: #e08a1e;
+  --color-titulo: #1d2b26;
+  --color-texto-suave: #6c757d;
+  --color-hero-inicio: #1f6f54;
+  --color-hero-fin: #2e8b6b;
+  --radio: 0.5rem;
+}
+
+body { background-color: var(--color-fondo); color: var(--color-titulo); }
+.texto-suave { color: var(--color-texto-suave); }
+
+/* Navbar */
+.navbar-app { background-color: var(--color-navbar); }
+.navbar-app .navbar-brand, .navbar-app .nav-link, .navbar-app .navbar-text { color: var(--color-navbar-texto); }
+.navbar-app .nav-link:hover { opacity: .8; }
+
+/* Portada */
+.hero {
+  background: linear-gradient(135deg, var(--color-hero-inicio), var(--color-hero-fin));
+  color: #fff; border-radius: var(--radio);
+}
+.hero .btn-acento { --bs-btn-bg: var(--color-acento); --bs-btn-border-color: var(--color-acento);
+  --bs-btn-hover-bg: var(--color-acento); --bs-btn-hover-border-color: var(--color-acento);
+  --bs-btn-color: #fff; --bs-btn-hover-color: #fff; }
+
+/* Botón principal */
+.btn-principal {
+  --bs-btn-color: #fff; --bs-btn-bg: var(--color-primario); --bs-btn-border-color: var(--color-primario);
+  --bs-btn-hover-color: #fff; --bs-btn-hover-bg: var(--color-primario-oscuro); --bs-btn-hover-border-color: var(--color-primario-oscuro);
+  --bs-btn-active-color: #fff; --bs-btn-active-bg: var(--color-primario-oscuro); --bs-btn-active-border-color: var(--color-primario-oscuro);
+}
+.btn-outline-principal {
+  --bs-btn-color: var(--color-primario); --bs-btn-border-color: var(--color-primario);
+  --bs-btn-hover-color: #fff; --bs-btn-hover-bg: var(--color-primario); --bs-btn-hover-border-color: var(--color-primario);
+  --bs-btn-active-color: #fff; --bs-btn-active-bg: var(--color-primario); --bs-btn-active-border-color: var(--color-primario);
+}
+
+/* Tarjetas */
+.card { border-radius: var(--radio); border-color: #e3e8e6; }
+.card-header-app { background-color: var(--color-primario); color: #fff; }
+.card-hover { transition: transform .15s, box-shadow .15s; }
+.card-hover:hover { transform: translateY(-3px); box-shadow: 0 .5rem 1rem rgba(0,0,0,.08); }
+.stat-numero { font-size: 2rem; font-weight: 700; color: var(--color-primario); }
+.insignia-tipo { background-color: #e7f3ee; color: var(--color-primario-oscuro); }
+
+/* Tablas */
+.tabla-app thead th { background-color: #e7f3ee; color: var(--color-titulo); }
+
+footer.pie { background-color: #17352c; color: #cfe3da; }

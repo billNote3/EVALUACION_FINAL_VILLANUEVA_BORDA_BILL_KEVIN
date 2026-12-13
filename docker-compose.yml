@@ -1,0 +1,45 @@
+services:
+  # Base de datos MySQL 8
+  db:
+    image: mysql:8.0
+    container_name: respaldo_db
+    env_file: .env
+    ports:
+      - "3307:3306"          # 3307 en tu PC (3306 suele estar ocupado por XAMPP)
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$${MYSQL_ROOT_PASSWORD} --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Aplicación Laravel (servidor de desarrollo de artisan)
+  app:
+    build: .
+    container_name: respaldo_app
+    working_dir: /var/www/html
+    environment:
+      PHP_CLI_SERVER_WORKERS: "4"
+    volumes:
+      - ./src:/var/www/html
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    command: php artisan serve --host=0.0.0.0 --port=8000
+
+  # Administrador web de la base de datos (opcional)
+  phpmyadmin:
+    image: phpmyadmin:5
+    container_name: respaldo_pma
+    environment:
+      PMA_HOST: db
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
+
+volumes:
+  dbdata:
